@@ -20,6 +20,8 @@ public class CartItem
     @SequenceGenerator(name = "ciid",initialValue = 500, allocationSize = 1)
     private Integer cartItemId;
 
+    private Integer cartProductId;
+
     private String cartProductName;
 
     private String cartImageUrl;
@@ -31,9 +33,7 @@ public class CartItem
     @Min(0)
     private Integer cartQuantity;
 
-    private String cartCategory;
+    @Enumerated(EnumType.STRING)
+    private Category cartCategory;
 
-
-
-    ;
 }

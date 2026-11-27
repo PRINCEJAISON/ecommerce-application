@@ -66,5 +66,19 @@ public class ProductController
         Product decreased = productService.decreaseStock(id,quantity);
         return ResponseEntity.status(HttpStatus.CREATED).body(decreased);
     }
-    
+
+
+    @DeleteMapping("remove/{id}")
+    public ResponseEntity<String> deleteProduct(@PathVariable int id)
+    {
+        String deleted = productService.removeProduct(id);
+        return ResponseEntity.status(HttpStatus.OK).body(deleted);
+    }
+
+
+
+
+
+
+
 }

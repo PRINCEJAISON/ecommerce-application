@@ -20,7 +20,8 @@ public class Cart
     @SequenceGenerator(name = "cid",initialValue = 100, allocationSize = 1)
     private Integer cartId;
 
-    private Double totalAmount;
+    @Column(nullable = true)
+    private Double totalAmount=0.0;
 
     @OneToMany
     private List<CartItem> cartItems;

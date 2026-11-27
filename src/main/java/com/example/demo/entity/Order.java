@@ -24,6 +24,7 @@ public class Order
     private String deliveryAdress;
 
     @Enumerated(EnumType.STRING)
+    @Column(nullable = true)
     private PaymentType paymentType;
 
     @Enumerated(EnumType.STRING)
@@ -32,7 +33,7 @@ public class Order
     private Double totalOrderPrice;
 
     @OneToMany
-    private List<Order> orderitems;
+    private List<OrderItem> orderitems;
 
 
 }
