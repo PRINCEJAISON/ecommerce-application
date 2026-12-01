@@ -40,6 +40,8 @@ public class OrderService
         order.setDeliveryAdress(address);
         order.setTotalOrderPrice(cart.getTotalAmount());
         order.setStatus(Status.PROCESSING);
+        order.setPaymentType(PaymentType.PROCESSING);
+
          List<OrderItem> orderItems=new ArrayList<>();
 
         for(CartItem item:cartItems)

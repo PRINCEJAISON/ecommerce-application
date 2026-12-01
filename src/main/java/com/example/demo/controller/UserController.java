@@ -1,5 +1,7 @@
 package com.example.demo.controller;
 
+import com.example.demo.dto.RegisterRequest;
+import com.example.demo.dto.UserResponse;
 import com.example.demo.entity.User;
 import com.example.demo.service.UserService;
 import lombok.RequiredArgsConstructor;
@@ -14,10 +16,17 @@ public class UserController
 {
     private final UserService userService;
 
+//    @PostMapping("/register")
+//    public ResponseEntity<User> register(@RequestBody User user)
+//    {
+//        User created = userService.register(user);
+//        return ResponseEntity.status(HttpStatus.CREATED).body(created);
+//    }
+
     @PostMapping("/register")
-    public ResponseEntity<User> register(@RequestBody User user)
+    public ResponseEntity<UserResponse> register(@RequestBody RegisterRequest user)
     {
-        User created = userService.register(user);
+        UserResponse created = userService.register(user);
         return ResponseEntity.status(HttpStatus.CREATED).body(created);
     }
 
@@ -27,5 +36,7 @@ public class UserController
         User found = userService.login(email, password);
         return ResponseEntity.status(HttpStatus.OK).body(found);
     }
+
+
 
 }

@@ -48,22 +48,31 @@ public class CartService
                 List<CartItem> cartItems = cart.getCartItems();
 
 
+
+
                 if(product.getProductQuantity()>=1)
                 {
                 for (CartItem item:cartItems) {
 
-                    if (item.getCartProductId() == productId) {
+                    if (item.getCartProductId() == productId)
+                    {
+                        if(item.getCartQuantity()+1 <= product.getProductQuantity()) {
 
-                        item.setCartQuantity(item.getCartQuantity() + 1);
-                        cart.setTotalAmount(cart.getTotalAmount() + item.getCartPrice());
-                        product.setProductQuantity(product.getProductQuantity() - 1);
-                        cartRepository.save(cart);
-                        user.setCart(cart);
-                        userRepository.save(user);
-                        return cart;
+                            item.setCartQuantity(item.getCartQuantity() + 1);
+                            cart.setTotalAmount(cart.getTotalAmount() + item.getCartPrice());
+                            cartRepository.save(cart);
+                            user.setCart(cart);
+                            userRepository.save(user);
+                            return cart;
+                        }
+                        else {
+                            throw new RuntimeException("Low Stock");
+                        }
                     }
 
                 }
+
+
                     CartItem cartItem = new CartItem();
 
                     cartItem.setCartProductId(productId);
@@ -73,8 +82,6 @@ public class CartService
                     cartItem.setCartProductName(product.getProductName());
                     cartItem.setCartQuantity(1);
                     cartItem.setCartPrice(product.getProductPrice());
-                    product.setProductQuantity(product.getProductQuantity() - 1);
-                    productRepository.save(product);
 
                     CartItem cartItem1 = cartItemRepository.save(cartItem);
 
@@ -86,6 +93,7 @@ public class CartService
                     userRepository.save(user);
 
                     return cart;
+
                 }
                 else {
                     throw new RuntimeException("low stock");
@@ -102,11 +110,14 @@ public class CartService
 
     public Cart removeItem(int id,int productId)
     {
-        Optional<User> ou = userRepository.findById(id);
 
-        User user = ou.get();
+
+        User user = userRepository.findById(id).orElseThrow(()->new RuntimeException("no such user exist"));
 
         Cart cart=user.getCart();
+
+        if(cart==null)
+            throw new RuntimeException("no cart exist for user");
 
         List<CartItem> items=cart.getCartItems();
 
@@ -121,17 +132,14 @@ public class CartService
             }
         }
 
-        Optional<Product> findProuct = productRepository.findById(productId);
-        Product product = findProuct.get();
 
         if(cartItem.getCartQuantity()>1)
         {
             cartItem.setCartQuantity(cartItem.getCartQuantity()-1);
-            product.setProductQuantity(product.getProductQuantity()+1);
+
         }
         else if (cartItem.getCartQuantity()==1)
         {
-            product.setProductQuantity(product.getProductQuantity()+1);
             items.remove(cartItem);
         }
 
@@ -163,7 +171,10 @@ public class CartService
     {
         User user = userRepository.findById(id).orElseThrow(()-> new RuntimeException("no user exist"));
 
-        user.setCart(null);
+        Cart cart = user.getCart();
+        cart.setCartItems(null);
+        cartRepository.save(cart);
+
 
         return userRepository.save(user);
 

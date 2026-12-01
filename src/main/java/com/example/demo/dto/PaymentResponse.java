@@ -1,5 +1,6 @@
 package com.example.demo.dto;
 
+import com.example.demo.entity.PaymentType;
 import lombok.Getter;
 import lombok.Setter;
 import org.springframework.stereotype.Service;
@@ -8,6 +9,6 @@ import org.springframework.stereotype.Service;
 @Setter
 public class PaymentResponse
 {
-    private String payment_type;
+    private PaymentType payment_type;
     private String payment_status;
 }
